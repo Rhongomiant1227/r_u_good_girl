@@ -1,0 +1,107 @@
+{
+  "enable": {
+    "description": "启用插件",
+    "hint": "关闭后不会拦截任何“xx是好女孩吗”类消息。",
+    "type": "bool",
+    "default": true
+  },
+  "scope": {
+    "description": "生效范围",
+    "hint": "控制插件在群聊、私聊或全部会话中生效。",
+    "type": "string",
+    "default": "group",
+    "options": [
+      "group",
+      "private",
+      "all"
+    ]
+  },
+  "pattern": {
+    "description": "匹配正则",
+    "hint": "必须包含一个命名捕获组 target，例如 (?P<target>...)，用于提取“xx”。",
+    "type": "string",
+    "default": "(?P<target>[^\n\r，。！？?\\s]{1,16})是好女孩吗[？?]?$"
+  },
+  "reply_template": {
+    "description": "回复模板",
+    "hint": "可使用 {target} 占位符，例如：别逗你{target}姐笑了。",
+    "type": "string",
+    "default": "别逗你{target}姐笑了"
+  },
+  "custom_reply_rules": {
+    "description": "名字例外句式",
+    "hint": "给不适合使用“别逗你xx姐笑了”的名字单独指定回复模板，可使用 {target} 占位符。",
+    "type": "template_list",
+    "templates": {
+      "custom_reply_rule": {
+        "name": "例外规则",
+        "hint": "按名字覆盖默认句式。",
+        "items": {
+          "target_name": {
+            "description": "名字",
+            "hint": "精确匹配提取到的 target，例如 南条。",
+            "type": "string",
+            "default": ""
+          },
+          "reply_template": {
+            "description": "自定义回复模板",
+            "hint": "可使用 {target} 占位符，例如：{target}当然是好女孩。",
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    },
+    "default": []
+  },
+  "strip_prefix_words": {
+    "description": "前缀清理词",
+    "hint": "当 target 前带有“请问、你觉得、那个”等前缀时会自动去掉。留空表示不清理。",
+    "type": "list",
+    "default": [
+      "请问",
+      "你觉得",
+      "你说",
+      "我说",
+      "那个",
+      "这个",
+      "一下",
+      "请教",
+      "想问"
+    ]
+  },
+  "max_target_length": {
+    "description": "目标名称最大长度",
+    "hint": "提取到的 target 超过该长度时忽略，避免误命中过长句子。",
+    "type": "int",
+    "default": 16
+  },
+  "send_mode": {
+    "description": "发送模式",
+    "hint": "normal 为整句发送，vertical 为逐字竖排发送。",
+    "type": "string",
+    "default": "normal",
+    "options": [
+      "normal",
+      "vertical"
+    ]
+  },
+  "vertical_delay_ms": {
+    "description": "竖排基础延迟(毫秒)",
+    "hint": "逐字发送时，每个字之间的基础等待时间。",
+    "type": "int",
+    "default": 350
+  },
+  "vertical_jitter_ms": {
+    "description": "竖排随机抖动(毫秒)",
+    "hint": "逐字发送时，会在基础延迟上增加 ± 该值范围内的随机波动。",
+    "type": "int",
+    "default": 120
+  },
+  "stop_event_after_reply": {
+    "description": "回复后停止事件传播",
+    "hint": "开启后，命中消息不会再继续传给后续插件和默认 LLM。",
+    "type": "bool",
+    "default": true
+  }
+}

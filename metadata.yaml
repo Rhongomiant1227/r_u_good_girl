@@ -1,0 +1,7 @@
+name: astrbot_plugin_good_girl
+display_name: 好女孩问答
+desc: 拦截“xx是好女孩吗”类消息，按模板回复“别逗你xx姐笑了”，支持在 AstrBot 插件配置中自定义开关、作用范围、正则与回复模板。
+author: Codex
+version: 0.1.0
+repo: https://github.com/Rhongomiant1227/r_u_good_girl
+astrbot_version: ">=4.10.0"
